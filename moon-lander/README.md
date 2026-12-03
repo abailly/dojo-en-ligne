@@ -1,3 +1,7 @@
+# But du jour (2026-12-03)
+
+- interagir avec le programme
+
 # Prérequis
 - Se générer une clé SSH et la communiquer à la personne qui gère le serveur
 - Récupérer l'IP du serveur
