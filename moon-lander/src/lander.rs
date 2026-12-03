@@ -51,9 +51,8 @@ fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
 
 fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
-        altitude: module.altitude,
         etat_moteur: EtatMoteur::MoteurAllume,
-        vitesse: module.vitesse,
+        ..*module
     }
 }
 
