@@ -13,3 +13,15 @@ pub fn process() {
         module = evolue(&module);
     }
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use std::process::Command;
+
+    #[test]
+    fn tutu(){
+        let command = Command::new("cargo").arg("run").output().expect("Ne peut pas lire output");
+        assert!(command.status.success());
+    }
+}
