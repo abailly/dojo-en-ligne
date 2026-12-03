@@ -8,24 +8,24 @@ pub fn process() {
     }
 }
 
-const G_LUNAIRE: f64 = 0.5;
-const ALTITUDE_INITIALE: Altitude = 50.0;
+pub const G_LUNAIRE: f64 = 0.5;
+pub const ALTITUDE_INITIALE: Altitude = 50.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-enum EtatMoteur {
+pub enum EtatMoteur {
     MoteurAllume,
     MoteurEteint,
 }
 
-type Altitude = f64;
+pub type Altitude = f64;
 
-struct ModuleLunaire {
+pub struct ModuleLunaire {
     altitude: Altitude,
     etat_moteur: EtatMoteur,
     vitesse: f64,
 }
 
-fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {
+pub fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {
     ModuleLunaire {
         altitude: altitude_initiale,
         etat_moteur: EtatMoteur::MoteurEteint,
@@ -33,11 +33,11 @@ fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {
     }
 }
 
-fn altitude(module: &ModuleLunaire) -> Altitude {
+pub fn altitude(module: &ModuleLunaire) -> Altitude {
     module.altitude
 }
 
-fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
+pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
     let acceleration = 1.0 * (if module.etat_moteur == EtatMoteur::MoteurAllume { 1.0 } else { 0.0 }) - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
