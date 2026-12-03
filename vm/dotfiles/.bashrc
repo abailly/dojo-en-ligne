@@ -122,3 +122,5 @@ fi
 [ -f ~/.git-completion.sh ] && source ~/.git-completion.sh
 
 export PATH=${HOME}/go/bin:${HOME}/.cargo/bin:${HOME}/.local/bin:${PATH}
+
+export GAMBLE_TEST_COMMAND="cargo test"
