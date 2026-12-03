@@ -16,7 +16,6 @@ pub fn process() {
 
 #[cfg(test)]
 mod test {
-    use super::*;
     use std::process::Command;
 
     #[test]
