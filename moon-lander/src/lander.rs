@@ -8,7 +8,7 @@ pub fn process() {
     }
 }
 
-const G_Lunaire: f64 = 0.5;
+const G_LUNAIRE: f64 = 0.5;
 const ALTITUDE_INITIALE: Altitude = 50.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -38,7 +38,7 @@ fn altitude(module: &ModuleLunaire) -> Altitude {
 }
 
 fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
-    let acceleration = 1.0 * (if module.etat_moteur == EtatMoteur::MoteurAllume { 1.0 } else { 0.0 }) - G_Lunaire;
+    let acceleration = 1.0 * (if module.etat_moteur == EtatMoteur::MoteurAllume { 1.0 } else { 0.0 }) - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
 
