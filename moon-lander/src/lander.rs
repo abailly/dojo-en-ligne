@@ -1,13 +1,3 @@
-// --- commands -->
-// <--- output ----
-pub fn process() {
-    let mut module = make_module_lunaire(ALTITUDE_INITIALE);
-    while altitude(&module) > 0.0 {
-        println!("{}", altitude(&module));
-        module = evolue(&module);
-    }
-}
-
 pub const G_LUNAIRE: f64 = 0.5;
 pub const ALTITUDE_INITIALE: Altitude = 50.0;
 
