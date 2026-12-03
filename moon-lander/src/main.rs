@@ -6,9 +6,18 @@ fn main() {
     process();
 }
 
+fn read_input() -> Option<String> {
+    Some("tutu".to_string())
+}
+
 pub fn process() {
     let mut module = make_module_lunaire(ALTITUDE_INITIALE);
     while altitude(&module) > 0.0 {
+        if let Some(_) = read_input() {
+            module = allume_moteur(&module);
+        } else {
+            module = eteint_moteur(&module);
+        };
         println!("{}", altitude(&module));
         module = evolue(&module);
     }
