@@ -59,9 +59,8 @@ fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
 
 fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
-        altitude: module.altitude,
         etat_moteur: EtatMoteur::MoteurEteint,
-        vitesse: module.vitesse,
+        ..*module
     }
 }
 
