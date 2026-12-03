@@ -20,7 +20,7 @@ mod test {
     use std::process::Command;
 
     #[test]
-    fn tutu(){
+    fn moteur_eteint_affiche_altitude(){
         let command = Command::new("cargo").arg("run").output().expect("Ne peut pas lire output");
         assert!(command.status.success());
     }
