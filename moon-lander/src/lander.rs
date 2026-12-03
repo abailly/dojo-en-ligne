@@ -49,14 +49,14 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
     }
 }
 
-fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
+pub fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
         etat_moteur: EtatMoteur::MoteurAllume,
         ..*module
     }
 }
 
-fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
+pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
         etat_moteur: EtatMoteur::MoteurEteint,
         ..*module
