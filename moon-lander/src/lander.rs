@@ -57,6 +57,14 @@ fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     }
 }
 
+fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
+    ModuleLunaire {
+        altitude: module.altitude,
+        etat_moteur: EtatMoteur::MoteurEteint,
+        vitesse: module.vitesse,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -118,6 +126,15 @@ mod tests {
             let module_t3 = evolue(&module_t2);
             let module_t4 = evolue(&module_t3);
             assert_eq!(53.0, altitude(&module_t4));
+        }
+
+        #[test]
+        fn quatre_pas_de_temps_avec_moteur_allume_puis_eteint() {
+            let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
+            let module_t1 = allume_moteur(&module_t0);
+            let module_t2 = eteint_moteur(&module_t1);
+            let module_t3 = evolue(&module_t2);
+            assert_eq!(49.5, altitude(&module_t3));
         }
     }
 }
