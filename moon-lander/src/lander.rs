@@ -44,13 +44,7 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
     let acceleration = 1.0 * consommation - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
-    let carburant = module.carburant
-        - if module.etat_moteur == EtatMoteur::MoteurAllume {
-            1.0
-        } else {
-            0.0
-        };
-
+    let carburant = module.carburant - consommation;
     ModuleLunaire {
         altitude,
         vitesse,
