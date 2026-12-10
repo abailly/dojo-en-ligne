@@ -72,6 +72,14 @@ pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
 mod tests {
     use super::*;
 
+    fn applique(commandes: Vec<for<'a> fn(&'a ModuleLunaire) -> ModuleLunaire>) -> ModuleLunaire {
+            let initial = make_module_lunaire(ALTITUDE_INITIALE);
+            commandes.iter().fold(
+                initial,
+                |acc, f| f(&acc)
+            )
+    }
+
     #[test]
     fn moteur_est_initialement_eteint() {
         let module = make_module_lunaire(ALTITUDE_INITIALE);
@@ -114,30 +122,20 @@ mod tests {
 
         #[test]
         fn trois_pas_de_temps_avec_moteur_eteint() {
-            let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
-            let module_t1 = evolue(&module_t0);
-            let module_t2 = evolue(&module_t1);
-            let module_t3 = evolue(&module_t2);
-            assert_eq!(47.0, altitude(&module_t3));
+            let module = applique(vec![evolue, evolue, evolue]);
+            assert_eq!(47.0, altitude(&module));
         }
 
         #[test]
         fn trois_pas_de_temps_avec_moteur_allume() {
-            let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
-            let module_t1 = allume_moteur(&module_t0);
-            let module_t2 = evolue(&module_t1);
-            let module_t3 = evolue(&module_t2);
-            let module_t4 = evolue(&module_t3);
-            assert_eq!(53.0, altitude(&module_t4));
+            let module = applique(vec![allume_moteur, evolue, evolue, evolue]);
+            assert_eq!(53.0, altitude(&module));
         }
 
         #[test]
         fn quatre_pas_de_temps_avec_moteur_allume_puis_eteint() {
-            let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
-            let module_t1 = allume_moteur(&module_t0);
-            let module_t2 = eteint_moteur(&module_t1);
-            let module_t3 = evolue(&module_t2);
-            assert_eq!(49.5, altitude(&module_t3));
+            let module = applique(vec![allume_moteur, eteint_moteur, evolue]);
+            assert_eq!(49.5, altitude(&module));
         }
     }
 
@@ -152,12 +150,7 @@ mod tests {
 
         #[test]
         fn apres_evolution_moteur_allume_carburant_diminue() {
-            let initial = make_module_lunaire(ALTITUDE_INITIALE);
-            let commandes = [allume_moteur, evolue];
-            let module = commandes.iter().fold(
-                initial,
-                |acc, f| f(&acc)
-            );
+            let module = applique(vec![allume_moteur, evolue]);
             assert_eq!(CARBURANT_INITIAL - 1.0, carburant(&module));
         }
     }
