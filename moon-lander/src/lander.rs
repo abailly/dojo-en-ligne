@@ -8,6 +8,22 @@ pub enum EtatMoteur {
     MoteurEteint,
 }
 
+impl EtatMoteur {
+    fn consommation(&self) -> f64 {
+        match self {
+            EtatMoteur::MoteurEteint => 0.0,
+            EtatMoteur::MoteurAllume => 1.0,
+        }
+    }
+
+    fn poussee(&self) -> f64 {
+        match self {
+            EtatMoteur::MoteurEteint => 0.0,
+            EtatMoteur::MoteurAllume => 1.0,
+        }
+    }
+}
+
 pub type Altitude = f64;
 pub type Carburant = f64;
 
@@ -36,16 +52,10 @@ pub fn carburant(module: &ModuleLunaire) -> f64 {
 }
 
 pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
-    let consommation = if module.etat_moteur == EtatMoteur::MoteurAllume {
-            1.0
-        } else {
-            0.0
-        };
-    let poussee = 1.0 * consommation;
-    let acceleration = poussee - G_LUNAIRE;
+    let acceleration = module.etat_moteur.poussee() - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
-    let carburant = module.carburant - consommation;
+    let carburant = module.carburant - module.etat_moteur.consommation();
     ModuleLunaire {
         altitude,
         vitesse,

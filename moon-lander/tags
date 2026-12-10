@@ -18,6 +18,7 @@ applique	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^    fn appl
 apres_evolution_moteur_allume_carburant_diminue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn apres_evolution_moteur_allume_carburant_diminue() {$/;"	f
 apres_evolution_moteur_eteint_carburant_diminue_pas	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn apres_evolution_moteur_eteint_carburant_diminue_pas() {$/;"	f
 carburant	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn carburant(module: &ModuleLunaire) -> f64 {$/;"	f
+consommation	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^    fn consommation(&self) -> f64 {$/;"	f
 eteint_moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
 evolue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
 initialement_la_vitesse_est_nulle	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn initialement_la_vitesse_est_nulle() {$/;"	f
@@ -26,6 +27,7 @@ make_module_lunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^
 module_a_le_plein_de_carburant_au_depart	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn module_a_le_plein_de_carburant_au_depart() {$/;"	f
 moteur_est_initialement_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^    fn moteur_est_initialement_eteint() {$/;"	f
 moteur_eteint_affiche_altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^    fn moteur_eteint_affiche_altitude() {$/;"	f
+poussee	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^    fn poussee(&self) -> f64 {$/;"	f
 premier_pas_de_temps_avec_moteur_allume	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn premier_pas_de_temps_avec_moteur_allume() {$/;"	f
 premier_pas_de_temps_avec_moteur_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn premier_pas_de_temps_avec_moteur_eteint() {$/;"	f
 process	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^pub fn process() {$/;"	f
