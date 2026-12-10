@@ -41,7 +41,8 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
         } else {
             0.0
         };
-    let acceleration = 1.0 * consommation - G_LUNAIRE;
+    let poussee = 1.0 * consommation;
+    let acceleration = poussee - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
     let carburant = module.carburant - consommation;
