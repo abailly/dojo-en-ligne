@@ -126,3 +126,30 @@ ssh h6XZADWRx5YK1BaNRIqC@uptermd.upterm.dev
 ```
 
 sans avoir besoin de partager leurs clés SSH.
+
+# QEMU
+
+https://docs.cloud-init.io/en/latest/tutorial/qemu.html#launch-a-vm-with-our-user-data
+
+https://cloud-images.ubuntu.com/resolute/current/
+
+```
+curl https://cloud-images.ubuntu.com/resolute/current/resolute-server-cloudimg-arm64.img -o resolute-server-cloudimg-arm64.img
+```
+
+
+```
+qemu-system-aarch64                                            \
+  -M virt \
+  -accel hvf \
+  -cpu host \
+  -smp 2 \
+  -m 2g \
+    -net nic                                                    \
+    -net user                                                   \
+    -nographic                                                  \
+    -hda resolute-server-cloudimg-arm64.tar,format=raw           \
+    -smbios type=1,serial=ds='nocloud;s=http://10.0.2.2:9999/'
+```
+
+https://raw.githubusercontent.com/abailly/dojo-en-ligne/refs/heads/main/vm/cloud-init.yaml

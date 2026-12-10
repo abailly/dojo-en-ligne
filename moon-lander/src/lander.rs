@@ -1,5 +1,6 @@
 pub const G_LUNAIRE: f64 = 0.5;
 pub const ALTITUDE_INITIALE: Altitude = 50.0;
+pub const CARBURANT_INITIAL: f64 = 20.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum EtatMoteur {
@@ -27,8 +28,17 @@ pub fn altitude(module: &ModuleLunaire) -> Altitude {
     module.altitude
 }
 
+pub fn carburant(_module: &ModuleLunaire) -> f64 {
+    0.0
+}
+
 pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
-    let acceleration = 1.0 * (if module.etat_moteur == EtatMoteur::MoteurAllume { 1.0 } else { 0.0 }) - G_LUNAIRE;
+    let acceleration =
+        1.0 * (if module.etat_moteur == EtatMoteur::MoteurAllume {
+            1.0
+        } else {
+            0.0
+        }) - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
 
@@ -88,14 +98,14 @@ mod tests {
             let module_v2 = allume_moteur(&module_v1);
             let module_v3 = evolue(&module_v2);
             assert_eq!(50.5, altitude(&module_v3));
-        }  
+        }
 
         #[test]
         fn premier_pas_de_temps_avec_moteur_eteint() {
             let module_v1 = make_module_lunaire(ALTITUDE_INITIALE);
             let module_v2 = evolue(&module_v1);
             assert_eq!(49.5, altitude(&module_v2));
-        }   
+        }
 
         #[test]
         fn trois_pas_de_temps_avec_moteur_eteint() {
@@ -105,7 +115,7 @@ mod tests {
             let module_t3 = evolue(&module_t2);
             assert_eq!(47.0, altitude(&module_t3));
         }
-        
+
         #[test]
         fn trois_pas_de_temps_avec_moteur_allume() {
             let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
@@ -123,6 +133,16 @@ mod tests {
             let module_t2 = eteint_moteur(&module_t1);
             let module_t3 = evolue(&module_t2);
             assert_eq!(49.5, altitude(&module_t3));
+        }
+    }
+
+    mod carburant {
+        use super::*;
+
+        #[test]
+        fn module_a_le_plein_de_carburant_au_depart() {
+            let module = make_module_lunaire(ALTITUDE_INITIALE);
+            assert_eq!(CARBURANT_INITIAL, carburant(&module));
         }
     }
 }
