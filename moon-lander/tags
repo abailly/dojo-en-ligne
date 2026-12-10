@@ -8,9 +8,9 @@ ALTITUDE_INITIALE	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pu
 Altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub type Altitude = f64;$/;"	T
 CARBURANT_INITIAL	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub const CARBURANT_INITIAL: f64 = 20.0;$/;"	c
 Carburant	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub type Carburant = f64;$/;"	T
-EtatMoteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub enum EtatMoteur {$/;"	g
 G_LUNAIRE	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub const G_LUNAIRE: f64 = 0.5;$/;"	c
 ModuleLunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub struct ModuleLunaire {$/;"	s
+Moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub enum Moteur {$/;"	g
 allume_moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
 altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn altitude(module: &ModuleLunaire) -> Altitude {$/;"	f
 altitude_initiale_est_50_kilometres	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn altitude_initiale_est_50_kilometres() {$/;"	f

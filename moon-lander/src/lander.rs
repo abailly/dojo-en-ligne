@@ -29,7 +29,7 @@ pub type Carburant = f64;
 
 pub struct ModuleLunaire {
     altitude: Altitude,
-    etat_moteur: Moteur,
+    moteur: Moteur,
     carburant: Carburant,
     vitesse: f64,
 }
@@ -37,7 +37,7 @@ pub struct ModuleLunaire {
 pub fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {
     ModuleLunaire {
         altitude: altitude_initiale,
-        etat_moteur: Moteur::Eteint,
+        moteur: Moteur::Eteint,
         carburant: CARBURANT_INITIAL,
         vitesse: 0.0,
     }
@@ -52,8 +52,8 @@ pub fn carburant(module: &ModuleLunaire) -> f64 {
 }
 
 pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
-    let acceleration = module.etat_moteur.poussee() - G_LUNAIRE;
-    let carburant = module.carburant - module.etat_moteur.consommation();
+    let acceleration = module.moteur.poussee() - G_LUNAIRE;
+    let carburant = module.carburant - module.moteur.consommation();
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
     ModuleLunaire {
@@ -66,14 +66,14 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
 
 pub fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
-        etat_moteur: Moteur::Allume,
+        moteur: Moteur::Allume,
         ..*module
     }
 }
 
 pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
-        etat_moteur: Moteur::Eteint,
+        moteur: Moteur::Eteint,
         ..*module
     }
 }
@@ -90,7 +90,7 @@ mod tests {
     #[test]
     fn moteur_est_initialement_eteint() {
         let module = make_module_lunaire(ALTITUDE_INITIALE);
-        assert_eq!(Moteur::Eteint, module.etat_moteur);
+        assert_eq!(Moteur::Eteint, module.moteur);
     }
 
     mod vitesse {
