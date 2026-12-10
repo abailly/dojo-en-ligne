@@ -29,7 +29,7 @@ pub fn altitude(module: &ModuleLunaire) -> Altitude {
 }
 
 pub fn carburant(_module: &ModuleLunaire) -> f64 {
-    0.0
+    CARBURANT_INITIAL
 }
 
 pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
