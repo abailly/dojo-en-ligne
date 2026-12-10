@@ -4,22 +4,29 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-ALTITUDE_INITIALE	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^const ALTITUDE_INITIALE: Altitude = 50.0;$/;"	c
-Altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^type Altitude = f64;$/;"	T
-EtatMoteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^enum EtatMoteur {$/;"	g
-G_Lunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^const G_Lunaire: f64 = 1.622;$/;"	c
-ModuleLunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^struct ModuleLunaire {$/;"	s
-allume_moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
-altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn altitude(module: &ModuleLunaire) -> Altitude {$/;"	f
-altitude_augmente_quand_le_moteur_est_allume_sur_etat_initial	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^        fn altitude_augmente_quand_le_moteur_est_allume_sur_etat_initial() {$/;"	f
-altitude_change_avec_le_temps_et_la_gravite	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^        fn altitude_change_avec_le_temps_et_la_gravite() {$/;"	f
-altitude_initiale_est_50_kilometres	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^        fn altitude_initiale_est_50_kilometres() {$/;"	f
-evolue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn evolue(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
-evolue_altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn evolue_altitude(module: &ModuleLunaire) -> Altitude {$/;"	f
-initialement_la_vitesse_est_nulle	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^        fn initialement_la_vitesse_est_nulle() {$/;"	f
+ALTITUDE_INITIALE	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub const ALTITUDE_INITIALE: Altitude = 50.0;$/;"	c
+Altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub type Altitude = f64;$/;"	T
+CARBURANT_INITIAL	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub const CARBURANT_INITIAL: f64 = 20.0;$/;"	c
+EtatMoteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub enum EtatMoteur {$/;"	g
+G_LUNAIRE	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub const G_LUNAIRE: f64 = 0.5;$/;"	c
+ModuleLunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub struct ModuleLunaire {$/;"	s
+allume_moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
+altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn altitude(module: &ModuleLunaire) -> Altitude {$/;"	f
+altitude_initiale_est_50_kilometres	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn altitude_initiale_est_50_kilometres() {$/;"	f
+apres_evolution_moteur_allume_carburant_diminue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn apres_evolution_moteur_allume_carburant_diminue() {$/;"	f
+carburant	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn carburant(_module: &ModuleLunaire) -> f64 {$/;"	f
+eteint_moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
+evolue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
+initialement_la_vitesse_est_nulle	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn initialement_la_vitesse_est_nulle() {$/;"	f
 main	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn main() {$/;"	f
-make_module_lunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {$/;"	f
-moteur_est_initialement_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^    fn moteur_est_initialement_eteint() {$/;"	f
-process	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn process() {$/;"	f
-vitesse_augmente_encore_plus_quand_moteur_est_allume	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^        fn vitesse_augmente_encore_plus_quand_moteur_est_allume() {$/;"	f
-vitesse_augmente_quand_moteur_est_allume	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^        fn vitesse_augmente_quand_moteur_est_allume() {$/;"	f
+make_module_lunaire	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {$/;"	f
+module_a_le_plein_de_carburant_au_depart	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn module_a_le_plein_de_carburant_au_depart() {$/;"	f
+moteur_est_initialement_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^    fn moteur_est_initialement_eteint() {$/;"	f
+moteur_eteint_affiche_altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^    fn moteur_eteint_affiche_altitude() {$/;"	f
+premier_pas_de_temps_avec_moteur_allume	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn premier_pas_de_temps_avec_moteur_allume() {$/;"	f
+premier_pas_de_temps_avec_moteur_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn premier_pas_de_temps_avec_moteur_eteint() {$/;"	f
+process	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^pub fn process() {$/;"	f
+quatre_pas_de_temps_avec_moteur_allume_puis_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn quatre_pas_de_temps_avec_moteur_allume_puis_eteint() {$/;"	f
+read_input	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/main.rs	/^fn read_input() -> Option<String> {$/;"	f
+trois_pas_de_temps_avec_moteur_allume	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn trois_pas_de_temps_avec_moteur_allume() {$/;"	f
+trois_pas_de_temps_avec_moteur_eteint	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn trois_pas_de_temps_avec_moteur_eteint() {$/;"	f

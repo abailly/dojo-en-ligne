@@ -9,10 +9,12 @@ pub enum EtatMoteur {
 }
 
 pub type Altitude = f64;
+pub type Carburant = f64;
 
 pub struct ModuleLunaire {
     altitude: Altitude,
     etat_moteur: EtatMoteur,
+    carburant: Carburant,
     vitesse: f64,
 }
 
@@ -20,6 +22,7 @@ pub fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {
     ModuleLunaire {
         altitude: altitude_initiale,
         etat_moteur: EtatMoteur::MoteurEteint,
+        carburant: CARBURANT_INITIAL,
         vitesse: 0.0,
     }
 }
@@ -28,8 +31,8 @@ pub fn altitude(module: &ModuleLunaire) -> Altitude {
     module.altitude
 }
 
-pub fn carburant(_module: &ModuleLunaire) -> f64 {
-    CARBURANT_INITIAL
+pub fn carburant(module: &ModuleLunaire) -> f64 {
+    module.carburant
 }
 
 pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
@@ -41,10 +44,12 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
         }) - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
+    let carburant = module.carburant - 1.0;
 
     ModuleLunaire {
-        altitude: altitude,
-        vitesse: vitesse,
+        altitude,
+        vitesse,
+        carburant,
         ..*module
     }
 }
@@ -143,6 +148,14 @@ mod tests {
         fn module_a_le_plein_de_carburant_au_depart() {
             let module = make_module_lunaire(ALTITUDE_INITIALE);
             assert_eq!(CARBURANT_INITIAL, carburant(&module));
+        }
+
+        #[test]
+        fn apres_evolution_moteur_allume_carburant_diminue() {
+            let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
+            let module_t1 = allume_moteur(&module_t0);
+            let module_t2 = evolue(&module_t1);
+            assert_eq!(CARBURANT_INITIAL - 1.0, carburant(&module_t2));
         }
     }
 }
