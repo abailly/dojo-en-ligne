@@ -16,6 +16,7 @@ altitude	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn alti
 altitude_initiale_est_50_kilometres	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn altitude_initiale_est_50_kilometres() {$/;"	f
 applique	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^    fn applique(commandes: Vec<for<'a> fn(&'a ModuleLunaire) -> ModuleLunaire>) -> ModuleLunaire {$/;"	f
 apres_evolution_moteur_allume_carburant_diminue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn apres_evolution_moteur_allume_carburant_diminue() {$/;"	f
+apres_evolution_moteur_eteint_carburant_diminue_pas	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^        fn apres_evolution_moteur_eteint_carburant_diminue_pas() {$/;"	f
 carburant	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn carburant(module: &ModuleLunaire) -> f64 {$/;"	f
 eteint_moteur	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f
 evolue	/Users/tof/Coding/dojo-en-ligne/moon-lander/src/lander.rs	/^pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {$/;"	f

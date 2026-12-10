@@ -44,7 +44,12 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
         }) - G_LUNAIRE;
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
-    let carburant = module.carburant - 1.0;
+    let carburant = module.carburant
+        - if module.etat_moteur == EtatMoteur::MoteurAllume {
+            1.0
+        } else {
+            0.0
+        };
 
     ModuleLunaire {
         altitude,
@@ -73,11 +78,8 @@ mod tests {
     use super::*;
 
     fn applique(commandes: Vec<for<'a> fn(&'a ModuleLunaire) -> ModuleLunaire>) -> ModuleLunaire {
-            let initial = make_module_lunaire(ALTITUDE_INITIALE);
-            commandes.iter().fold(
-                initial,
-                |acc, f| f(&acc)
-            )
+        let initial = make_module_lunaire(ALTITUDE_INITIALE);
+        commandes.iter().fold(initial, |acc, f| f(&acc))
     }
 
     #[test]
@@ -152,6 +154,12 @@ mod tests {
         fn apres_evolution_moteur_allume_carburant_diminue() {
             let module = applique(vec![allume_moteur, evolue]);
             assert_eq!(CARBURANT_INITIAL - 1.0, carburant(&module));
+        }
+
+        #[test]
+        fn apres_evolution_moteur_eteint_carburant_diminue_pas() {
+            let module = applique(vec![eteint_moteur, evolue]);
+            assert_eq!(CARBURANT_INITIAL, carburant(&module));
         }
     }
 }
