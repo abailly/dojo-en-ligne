@@ -53,9 +53,9 @@ pub fn carburant(module: &ModuleLunaire) -> f64 {
 
 pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
     let acceleration = module.etat_moteur.poussee() - G_LUNAIRE;
+    let carburant = module.carburant - module.etat_moteur.consommation();
     let vitesse = module.vitesse + acceleration;
     let altitude = module.altitude + vitesse;
-    let carburant = module.carburant - module.etat_moteur.consommation();
     ModuleLunaire {
         altitude,
         vitesse,
