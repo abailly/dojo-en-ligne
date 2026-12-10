@@ -3,23 +3,23 @@ pub const ALTITUDE_INITIALE: Altitude = 50.0;
 pub const CARBURANT_INITIAL: f64 = 20.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum EtatMoteur {
-    MoteurAllume,
-    MoteurEteint,
+pub enum Moteur {
+    Allume,
+    Eteint,
 }
 
-impl EtatMoteur {
+impl Moteur {
     fn consommation(&self) -> f64 {
         match self {
-            EtatMoteur::MoteurEteint => 0.0,
-            EtatMoteur::MoteurAllume => 1.0,
+            Moteur::Eteint => 0.0,
+            Moteur::Allume => 1.0,
         }
     }
 
     fn poussee(&self) -> f64 {
         match self {
-            EtatMoteur::MoteurEteint => 0.0,
-            EtatMoteur::MoteurAllume => 1.0,
+            Moteur::Eteint => 0.0,
+            Moteur::Allume => 1.0,
         }
     }
 }
@@ -29,7 +29,7 @@ pub type Carburant = f64;
 
 pub struct ModuleLunaire {
     altitude: Altitude,
-    etat_moteur: EtatMoteur,
+    etat_moteur: Moteur,
     carburant: Carburant,
     vitesse: f64,
 }
@@ -37,7 +37,7 @@ pub struct ModuleLunaire {
 pub fn make_module_lunaire(altitude_initiale: Altitude) -> ModuleLunaire {
     ModuleLunaire {
         altitude: altitude_initiale,
-        etat_moteur: EtatMoteur::MoteurEteint,
+        etat_moteur: Moteur::Eteint,
         carburant: CARBURANT_INITIAL,
         vitesse: 0.0,
     }
@@ -66,14 +66,14 @@ pub fn evolue(module: &ModuleLunaire) -> ModuleLunaire {
 
 pub fn allume_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
-        etat_moteur: EtatMoteur::MoteurAllume,
+        etat_moteur: Moteur::Allume,
         ..*module
     }
 }
 
 pub fn eteint_moteur(module: &ModuleLunaire) -> ModuleLunaire {
     ModuleLunaire {
-        etat_moteur: EtatMoteur::MoteurEteint,
+        etat_moteur: Moteur::Eteint,
         ..*module
     }
 }
@@ -90,7 +90,7 @@ mod tests {
     #[test]
     fn moteur_est_initialement_eteint() {
         let module = make_module_lunaire(ALTITUDE_INITIALE);
-        assert_eq!(EtatMoteur::MoteurEteint, module.etat_moteur);
+        assert_eq!(Moteur::Eteint, module.etat_moteur);
     }
 
     mod vitesse {
