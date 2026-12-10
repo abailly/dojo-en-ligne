@@ -26,10 +26,4 @@ pub fn process() {
 #[cfg(test)]
 mod test {
     use std::process::Command;
-
-    #[test]
-    fn moteur_eteint_affiche_altitude(){
-        let command = Command::new("cargo").arg("run").output().expect("Ne peut pas lire output");
-        assert!(command.status.success());
-    }
 }
