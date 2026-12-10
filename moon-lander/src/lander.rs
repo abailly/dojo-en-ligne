@@ -152,10 +152,13 @@ mod tests {
 
         #[test]
         fn apres_evolution_moteur_allume_carburant_diminue() {
-            let module_t0 = make_module_lunaire(ALTITUDE_INITIALE);
-            let module_t1 = allume_moteur(&module_t0);
-            let module_t2 = evolue(&module_t1);
-            assert_eq!(CARBURANT_INITIAL - 1.0, carburant(&module_t2));
+            let initial = make_module_lunaire(ALTITUDE_INITIALE);
+            let commandes = [allume_moteur, evolue];
+            let module = commandes.iter().fold(
+                initial,
+                |acc, f| f(&acc)
+            );
+            assert_eq!(CARBURANT_INITIAL - 1.0, carburant(&module));
         }
     }
 }
